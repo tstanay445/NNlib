@@ -4,6 +4,44 @@ This repository contains a neural network framework implemented from scratch in 
 The goal of this project is to deeply understand how neural networks work internally,
 including automatic differentiation, backpropagation, and training dynamics.
 
+## Architecture Overview
+
+```mermaid
+flowchart TD
+
+A[Input Data] --> B[Value Class<br>Scalar with Operator Overloading]
+
+B --> C[Computation Graph Construction]
+
+C --> D[Autograd Engine<br>Reverse Mode Backpropagation]
+
+D --> E[Gradient Computation]
+
+E --> F[Neural Network Components]
+
+subgraph Network Layers
+F --> G[Linear Layer<br>Weights + Bias]
+G --> H[Activation Functions<br>ReLU / Tanh / Sigmoid]
+end
+
+H --> I[Loss Function<br>Binary Cross Entropy / BCEWithLogits]
+
+I --> J[Backward Pass]
+
+J --> K[Parameter Gradients]
+
+K --> L[Optimizer Step<br>Gradient Descent]
+
+L --> M[Updated Weights]
+
+M --> B
+
+M --> N[Prediction Output]
+
+N --> O[Evaluation<br>XOR Classification Accuracy]
+```
+
+
 ## Features
 
 - Custom reverse-mode automatic differentiation (autograd) engine
